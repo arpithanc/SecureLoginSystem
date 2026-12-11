@@ -1,0 +1,40 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Secure Login Dashboard</title>
+</head>
+<body>
+
+    <h1>Welcome, {{ session.username }}!</h1>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <h2>Dashboard</h2>
+
+    <p>You are successfully logged in to the Secure Login System.</p>
+    <p>Your account session is active.</p>
+
+    <hr>
+
+    <h3>Account Information</h3>
+    <p>Username: {{ session.username }}</p>
+    <p>Status: Logged In</p>
+
+    <hr>
+
+    <h3>Logout</h3>
+
+    <form method="POST" action="{{ url_for('logout') }}">
+        <input type="hidden" name="csrf_token"
+               value="{{ csrf_token() }}">
+        <button type="submit">Logout</button>
+    </form>
+
+</body>
+</html>
